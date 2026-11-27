@@ -217,18 +217,4 @@ Use these one-click buttons inside the **SIGN IN** modal:
 
 ---
 
-## 🎓 Teacher / Viva Defense Guide
 
-Use this cheatsheet when explaining your project to your teacher or interviewer:
-
-### Q1: What is the architecture of your application?
-> *"Our project follows the classic 3-tier MVC (Model-View-Controller) architecture. The client tier is an interactive, responsive frontend. The server tier is built with Node.js and Express.js which exposes RESTful API endpoints for authentication, models roster, editorial blogs, and casting inquiries. The database tier uses MongoDB managed through Mongoose for schema modeling, validation, and data persistence."*
-
-### Q2: How does authentication and authorization (RBAC) work?
-> *"When a user or admin logs in via `POST /api/auth/login`, we verify their password using `bcryptjs.compare()`. Once verified, the server generates a signed JSON Web Token (JWT) containing the user ID and their role (`client` or `admin`). On the client side, this token is sent in the `Authorization: Bearer <token>` header on subsequent requests. Our backend `authMiddleware` verifies the token's signature, and the `authorize('admin')` middleware ensures that only users with the admin role can create, update, or delete models and view client booking inquiries."*
-
-### Q3: How did you connect your original HTML/CSS with the backend?
-> *"We integrated our bespoke editorial HTML & CSS by creating modular client-side JavaScript controllers using the browser's native `fetch()` API. When a user clicks any letter on our A-Z alphabet bar, the frontend fires a request to `/api/models?letter=X`. The backend queries MongoDB, and the frontend dynamically re-renders model comp cards into the DOM. We also added interactive modals for comp cards, booking forms, client registration, and an admin management dashboard."*
-
-### Q4: How is data validated in MongoDB?
-> *"We defined strict Mongoose schemas with required field checks, regex email validation, string trimming, enum restrictions (such as gender and booking statuses), and pre-save hooks (like hashing passwords before saving and automatically setting the alphabet letter from the model's name)."*
